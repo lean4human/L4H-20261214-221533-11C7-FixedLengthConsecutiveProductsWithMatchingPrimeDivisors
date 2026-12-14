@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "P(n,k)=\\prod_{j=1}^{k}(n+j)",
+      "id": "block-product",
+      "lean_fragment": "(Finset.Icc 1 k).prod (fun j => n + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}",
+      "id": "prime-divisor-set",
+      "lean_fragment": "Nat.primeFactors ((Finset.Icc 1 k).prod (fun j => n + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "先固定整数 $k_1\\ge k_2\\ge 3$。",
+      "id": "ordered-lengths",
+      "lean_fragment": "∀ k₁ k₂ : ℕ, 3 ≤ k₂ → k₂ ≤ k₁ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there only finitely many nonnegative integers $n_2$ for which some nonnegative integer $n_1$ satisfies",
+      "id": "offset-witness",
+      "lean_fragment": "{n₂ : ℕ | ∃ n₁ : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "条件 $n_1+k_1\\le n_2$ 允许两段紧邻。",
+      "id": "disjoint-blocks",
+      "lean_fragment": "n₁ + k₁ ≤ n₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(n_1,k_1)=S(n_2,k_2)",
+      "id": "matching-sets",
+      "lean_fragment": "primeDivisors n₁ k₁ = primeDivisors n₂ k₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "的非负整数 $n_2$ 是否只有有限多个？",
+      "id": "second-offset-finiteness",
+      "lean_fragment": "{n₂ : ℕ | ∃ n₁ : ℕ,\n    n₁ + k₁ ≤ n₂ ∧ primeDivisors n₁ k₁ = primeDivisors n₂ k₂}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e1279808baee65b3b90255f25634e92e4f133c4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the set of later offsets admitting an earlier matching block. Its finiteness is equivalent to finiteness of the matching offset pairs, because each later offset bounds all its earlier witnesses.",
+      "credit": "Paul Erdős posed the finiteness conjecture in his 1976 proceedings article. T. F. Bloom’s index gives the fixed ordered formulation and credits Tijdeman and AlphaProof for examples. Noah Lebowitz-Lockard obtained a counting bound and posed a broader fixed-length conjecture. The Formal Conjectures authors recorded the equivalent offset-pair proposition.",
+      "motivation": "For two prescribed block lengths, ask whether blocks with the same set of prime divisors can occur at infinitely many positions of the later block.",
+      "statement": "For a nonnegative integer $n$ and a positive integer $k$, write\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad\nS(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\nFix integers $k_1\\ge k_2\\ge 3$. Are there only finitely many nonnegative integers $n_2$ for which some nonnegative integer $n_1$ satisfies\n$$\nn_1+k_1\\le n_2\\quad\\text{and}\\quad S(n_1,k_1)=S(n_2,k_2)?\n$$",
+      "title": "Erdős Problem 931 on fixed-length consecutive products with the same prime divisors"
+    },
+    "zh": {
+      "contribution": "Lean 目标直接刻画存在匹配第一段的第二偏移集合。每个第二偏移将其第一偏移见证限制在一个有限区间，因此偏移集合有限与匹配偏移对集合有限等价。",
+      "credit": "保罗·埃尔德什在 1976 年会议论文集中提出有限性猜想。T. F. Bloom 主编的索引给出固定有序长度的表述，记录了 Tijdeman 和 AlphaProof 的例子。Noah Lebowitz-Lockard 给出计数上界并提出范围更广的固定长度猜想。Formal Conjectures 作者群记录了等价的偏移对命题。",
+      "motivation": "给定两段连续整数的长度，追问第二段是否可以出现在无穷多个位置，且每次都能找到整段乘积的素因子集相同的第一段。",
+      "statement": "对非负整数 $n$ 和正整数 $k$，记\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad\nS(n,k)=\\{p:p\\text{ 为素数且 }p\\mid P(n,k)\\}.\n$$\n先固定整数 $k_1\\ge k_2\\ge 3$。使得存在非负整数 $n_1$ 满足\n$$\nn_1+k_1\\le n_2\\quad\\text{且}\\quad S(n_1,k_1)=S(n_2,k_2)\n$$\n的非负整数 $n_2$ 是否只有有限多个？",
+      "title": "埃尔德什第 931 题中素因子集相同的固定长度连续整数乘积"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-221533-11C7-FixedLengthConsecutiveProductsWithMatchingPrimeDivisors",
+  "review_scope": {
+    "boundary_cases": "包含 k₁=k₂、k₂=3 与紧邻 n₂=n₁+k₁。n₁=0 合法。n₂<k₁ 无匹配见证。长度为一或二的情形在主问范围之外。",
+    "correspondence": {
+      "conclusion": "每个固定长度对的可行第二偏移集合有限。其形式否定给出至少一对合格长度拥有无穷多个可行第二偏移。",
+      "correspondence": "冻结 Target.lean 第 4–8 行逐项实现上述定义和量词。将匹配偏移对投影到第二坐标即得该集合，反向使用第一偏移纤维的有限性。",
+      "definitions": "两段各取从 n+1 到 n+k 的全部正整数，取闭区间上的乘积，再取其互异素因子集合。",
+      "hypotheses": "长度对固定且 3≤k₂≤k₁。偏移为自然数。同一第一偏移见证须同时满足 n₁+k₁≤n₂ 和素因子集相等。",
+      "reviewer": "site-review-I_axy00uD1p8YrPyqIsmNbTqZccynlP9gHLWHtB5wrk",
+      "scope": "索引所载固定有序长度主问。原刊式（10）、严格两倍界及同一素数间隔问题用于辨别来源和范围。",
+      "source_statement": "Erdős Problems 第 931 题的 #content 主问，固定快照第 400–405 行，先固定 k₁≥k₂≥3 再询问符合条件的第二偏移是否只有有限多个。"
+    },
+    "dependencies": "对 Lean 作源码和目标摘要核读，使用 Mathlib 自然数闭区间、有限乘积、素因子集合及集合有限性的含义。偏移对等价是有限纤维论证。本次审核范围为静态来源核对和同版 KaTeX 渲染。",
+    "domains": "长度和偏移取自然数。长度条件推出每段至少三项。以偏移 n 表示首项 n+1，使零偏移对应正整数 1。",
+    "nonvacuity": "原刊 Tijdeman 例的偏移对是 (18,53)，长度对是 (4,4)。索引 AlphaProof 例的偏移对是 (0,13)，长度对是 (10,3)。两者均经直接分解核对。",
+    "preparer": "site-publication-0e1279808baee65b3b90255f25634e92e4f133c4",
+    "reviewer": "site-review-I_axy00uD1p8YrPyqIsmNbTqZccynlP9gHLWHtB5wrk",
+    "source_sha256": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf",
+    "target_digest": "d2682d193a68c1efc6cbb153d2ad7aef7f39153a904e2e884b0874967d1fc721"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős Problems, Problem 931, main statement at the content anchor. The opening fixes both lengths and the question counts possible second offsets.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the underlying prime-divisor finiteness conjecture in the 1976 proceedings. T. F. Bloom’s Erdős Problems index supplies the exact fixed, ordered length formulation. Erdős credits Tijdeman with an example. The index credits AlphaProof and team for an example relevant to the separate proposed bound on the second offset. Noah Lebowitz-Lockard gave an upper bound for counts up to a cutoff and posed a stronger fixed-length conjecture. The Formal Conjectures authors recorded the equivalent proposition about pairs of offsets.",
+    "revision": "0e1279808baee65b3b90255f25634e92e4f133c4",
+    "sha256": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf"
+  },
+  "source_digest": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf",
+  "sources": {
+    "README.md": {
+      "sha256": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet primeDivisors : ℕ → ℕ → Finset ℕ := fun n k =>\n  Nat.primeFactors ((Finset.Icc 1 k).prod (fun j => n + j))\n∀ k₁ k₂ : ℕ, 3 ≤ k₂ → k₂ ≤ k₁ →\n  {n₂ : ℕ | ∃ n₁ : ℕ,\n    n₁ + k₁ ≤ n₂ ∧ primeDivisors n₁ k₁ = primeDivisors n₂ k₂}.Finite\n)\n",
+    "state": "preparing",
+    "target_digest": "d2682d193a68c1efc6cbb153d2ad7aef7f39153a904e2e884b0874967d1fc721"
+  },
+  "target_id": "proposition"
+}
