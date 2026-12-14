@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d2682d193a68c1efc6cbb153d2ad7aef7f39153a904e2e884b0874967d1fc721",
-      "source": {
-        "revision": "0e1279808baee65b3b90255f25634e92e4f133c4",
-        "path": "README.md",
-        "sha256": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős Problems, Problem 931, main statement at the content anchor. The opening fixes both lengths and the question counts possible second offsets.",
-        "prior_credit": "Paul Erdős posed the underlying prime-divisor finiteness conjecture in the 1976 proceedings. T. F. Bloom’s Erdős Problems index supplies the exact fixed, ordered length formulation. Erdős credits Tijdeman with an example. The index credits AlphaProof and team for an example relevant to the separate proposed bound on the second offset. Noah Lebowitz-Lockard gave an upper bound for counts up to a cutoff and posed a stronger fixed-length conjecture. The Formal Conjectures authors recorded the equivalent proposition about pairs of offsets."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$ and a positive integer $k$, write\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad\nS(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\nFix integers $k_1\\ge k_2\\ge 3$. Are there only finitely many nonnegative integers $n_2$ for which some nonnegative integer $n_1$ satisfies\n$$\nn_1+k_1\\le n_2\\quad\\text{and}\\quad S(n_1,k_1)=S(n_2,k_2)?\n$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 931 题中素因子集相同的固定长度连续整数乘积",
           "value": "此命题检验固定的两段长度是否允许后段出现在无穷多个位置，并各自找到素因子集相同的前段。前段可以随后段的位置变化。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "包含 k₁=k₂、k₂=3 与紧邻 n₂=n₁+k₁。n₁=0 合法。n₂<k₁ 无匹配见证。长度为一或二的情形在主问范围之外。",
+        "correspondence": {
+          "conclusion": "每个固定长度对的可行第二偏移集合有限。其形式否定给出至少一对合格长度拥有无穷多个可行第二偏移。",
+          "correspondence": "冻结 Target.lean 第 4–8 行逐项实现上述定义和量词。将匹配偏移对投影到第二坐标即得该集合，反向使用第一偏移纤维的有限性。",
+          "definitions": "两段各取从 n+1 到 n+k 的全部正整数，取闭区间上的乘积，再取其互异素因子集合。",
+          "hypotheses": "长度对固定且 3≤k₂≤k₁。偏移为自然数。同一第一偏移见证须同时满足 n₁+k₁≤n₂ 和素因子集相等。",
+          "reviewer": "site-review-I_axy00uD1p8YrPyqIsmNbTqZccynlP9gHLWHtB5wrk",
+          "scope": "索引所载固定有序长度主问。原刊式（10）、严格两倍界及同一素数间隔问题用于辨别来源和范围。",
+          "source_statement": "Erdős Problems 第 931 题的 #content 主问，固定快照第 400–405 行，先固定 k₁≥k₂≥3 再询问符合条件的第二偏移是否只有有限多个。"
+        },
+        "dependencies": "对 Lean 作源码和目标摘要核读，使用 Mathlib 自然数闭区间、有限乘积、素因子集合及集合有限性的含义。偏移对等价是有限纤维论证。本次审核范围为静态来源核对和同版 KaTeX 渲染。",
+        "domains": "长度和偏移取自然数。长度条件推出每段至少三项。以偏移 n 表示首项 n+1，使零偏移对应正整数 1。",
+        "evidence": {
+          "audit_sha256": "3b6b863e64c4b28c20df0170ae21f5a54478369008c56dc9a26b707b60088ddc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd856c5cb11473f702df23a0c224e98c6c4c7ecb3e1a5b1e6759b7d88680f7a0"
+        },
+        "nonvacuity": "原刊 Tijdeman 例的偏移对是 (18,53)，长度对是 (4,4)。索引 AlphaProof 例的偏移对是 (0,13)，长度对是 (10,3)。两者均经直接分解核对。",
+        "preparer": "site-publication-0e1279808baee65b3b90255f25634e92e4f133c4",
+        "reviewer": "site-review-I_axy00uD1p8YrPyqIsmNbTqZccynlP9gHLWHtB5wrk",
+        "source_sha256": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf",
+        "target_digest": "d2682d193a68c1efc6cbb153d2ad7aef7f39153a904e2e884b0874967d1fc721"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős Problems, Problem 931, main statement at the content anchor. The opening fixes both lengths and the question counts possible second offsets.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the underlying prime-divisor finiteness conjecture in the 1976 proceedings. T. F. Bloom’s Erdős Problems index supplies the exact fixed, ordered length formulation. Erdős credits Tijdeman with an example. The index credits AlphaProof and team for an example relevant to the separate proposed bound on the second offset. Noah Lebowitz-Lockard gave an upper bound for counts up to a cutoff and posed a stronger fixed-length conjecture. The Formal Conjectures authors recorded the equivalent proposition about pairs of offsets.",
+        "revision": "0e1279808baee65b3b90255f25634e92e4f133c4",
+        "sha256": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf"
+      },
+      "state": "ready",
+      "target_digest": "d2682d193a68c1efc6cbb153d2ad7aef7f39153a904e2e884b0874967d1fc721"
     }
   }
 }
