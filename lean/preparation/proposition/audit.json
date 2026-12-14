@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时首项为一。末项 n+k 包含在内，指标零不进入乘积。",
+      "clause": "block-product",
+      "conclusion": "该定义产生从 n+1 到 n+k 的整段乘积，为随后取素因子集提供输入。",
+      "definitions": "自然数闭区间 Icc 1 k 恰列出从 1 到 k 的指标，逐项乘上 n+j。",
+      "dependencies": "由有限区间及有限乘积的通常定义给出，对闭区间和自然数加法作静态核对。",
+      "hypotheses": "外层长度条件给两段至少三项，偏移非负使乘积各因子至少为一。",
+      "nonvacuity": "例如 n=0、k=3 得到 1×2×3=6，乘积有三项且严格为正。",
+      "quantifiers": "定义对每个非负偏移和正长度适用，目标中的两个乘积各带自己的长度。",
+      "scope_and_credit": "索引 #content 两个乘积的上下限与原刊印刷第 29 页式（10）一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "数值一可作为首项且贡献空的素因子集。较高的素数幂仍只贡献同一个素数。",
+      "clause": "prime-divisor-set",
+      "conclusion": "有限集合相等逐素数比较成员资格，即两积拥有完全相同的素因子。",
+      "definitions": "Nat.primeFactors 在正自然数上列出互异的素因子，对应两语集合定义。",
+      "dependencies": "使用正自然数的素因子集合及有限集合的外延相等，未使用任何根基计数上界。",
+      "hypotheses": "每段覆盖至少三个正整数，所以排除零积及其素因子定义的例外情形。",
+      "nonvacuity": "Tijdeman 两积为 175560 和 9480240，其共同素因子集为 {2,3,5,7,11,19}。",
+      "quantifiers": "对每个候选偏移和长度取素因子集合，其成员是满足整除条件的素数。",
+      "scope_and_credit": "索引主问和原刊式（10）均比较相同的素因子。冻结稿第 21、52 行说明按集合计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k₁=k₂ 与 k₂=3 都被包含。调换两长度通常也会改变长度对应的时间位置。",
+      "clause": "ordered-lengths",
+      "conclusion": "有限性按每个固定的有序长度对分别成立，集合成员只包含第二偏移。",
+      "definitions": "k₁ 是较早一段的长度，k₂ 是较晚一段的长度，下标在乘积和不等式中保持一致。",
+      "dependencies": "量词和前提次序只需逐个长度代入，等价性不依赖任何跨长度的统一界。",
+      "hypotheses": "条件 3≤k₂≤k₁ 等价于索引中的 k₁≥k₂≥3，并保证两长度都为正。",
+      "nonvacuity": "Tijdeman 例满足长度对 (4,4)，AlphaProof 例满足长度对 (10,3)。",
+      "quantifiers": "对每一对自然数长度分别断言有限性，两个长度的量词位于偏移集合之外。",
+      "scope_and_credit": "次序及先固定长度来自 Bloom 索引首句。原刊式（10）写 min(k₁,k₂)≥3。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n₁=0 可用且首项为 1。n₂=0 虽在变量的域内，却被 n₂≥n₁+k₁≥3 排除。",
+      "clause": "offset-witness",
+      "conclusion": "一个第二偏移只要有至少一个匹配的第一偏移，就作为一个元素进入集合。",
+      "definitions": "偏移 n₁、n₂ 分别比各段的第一项小一。自然数域包含零且排除负值。",
+      "dependencies": "与索引的非负偏移语境、索引自身零偏移例及两个固定上游版本的自然数域相合。",
+      "hypotheses": "见证须同时满足不交叠的顺序及素因子集合相等，两个条件约束同一 n₁。",
+      "nonvacuity": "AlphaProof 的 n₁=0、n₂=13 为具体见证，两个乘积的素因子集均为 {2,3,5,7}。",
+      "quantifiers": "每个候选 n₂ 各自量化一个存在的 n₁，同一 n₂ 可以有多个合格见证。",
+      "scope_and_credit": "索引 #content 问第二偏移的个数，随附说明第 419 行明确使用 n₁=0。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n₂=n₁+k₁ 时后一段从前一段末项的下一整数起。n₂<n₁+k₁ 时相应候选不合条件。",
+      "clause": "disjoint-blocks",
+      "conclusion": "顺序条件同时给定 n₂ 的第一偏移纤维上界，是偏移集合与偏移对等价所需的条件。",
+      "definitions": "第一段末项是 n₁+k₁，第二段首项是 n₂+1，所以条件正好表示两个正整数块依序不重叠。",
+      "dependencies": "从自然数加法顺序可得 0≤n₁≤n₂−k₁。若 n₂<k₁，符合顺序的纤维为空。",
+      "hypotheses": "在自然数上 n₁+k₁≤n₂ 等价于 n₁+k₁<n₂+1，边界使两段可紧邻。",
+      "nonvacuity": "Tijdeman 的第一段末项为 22，第二偏移为 53，说明分离的两段确能满足条件。",
+      "quantifiers": "每个存在见证 n₁ 都要满足与该候选 n₂ 的顺序约束，约束在固定长度内逐对检查。",
+      "scope_and_credit": "原刊印刷第 29 页式（10）及索引 #content 都写 n₂≥n₁+k₁，紧邻边界一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度可以不同，素数的指数也可以不同。例如 10! 中 2 的指数为八，另一积中为五。",
+      "clause": "matching-sets",
+      "conclusion": "集合相等允许同一素数的指数不同，恰好表达索引所说的 same prime factors。",
+      "definitions": "对各正乘积取 Nat.primeFactors 后按有限集合相等比较所有素数的成员资格。",
+      "dependencies": "对正整数，素因子集合相等也等价于平方自由根基相等，可用于比较后续文献的范围。",
+      "hypotheses": "两个集合取自两段完整乘积，非交叠条件与集合相等同时成立才接纳该偏移。",
+      "nonvacuity": "10! 和 14×15×16 的数值不同而素因子集相同，符合索引主问的一次实例。",
+      "quantifiers": "在存在的同一对偏移上检查素因子集相等，第一长度与第一偏移始终配对。",
+      "scope_and_credit": "原刊、索引与冻结稿只比整段乘积的素因子。后续根基计数文献用于核对相关结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n₂<k₁，纤维为空。若 n₂=k₁，至多有零偏移一个候选，仍须验素因子相等。",
+      "clause": "second-offset-finiteness",
+      "conclusion": "T 有限则坐标像有限。像有限则 T 是有限个有限纤维的并，所以 T 有限。",
+      "definitions": "记匹配偏移对集合为 T，式中集合是 T 在第二坐标下的像，不计重复的第一偏移见证。",
+      "dependencies": "等价只使用有限集的像与有限并以及自然数区间有限，且每个纤维可用同一顺序条件定界。",
+      "hypotheses": "顺序约束使第二坐标的每个纤维包含于 0≤n₁≤n₂−k₁ 的有限区间，且无额外截断条件。",
+      "nonvacuity": "Tijdeman 和 AlphaProof 分别给出一个满足的第二偏移，均只作实例而不决定是否有限。",
+      "quantifiers": "固定任意合格长度对后，取恰由存在匹配第一偏移所刻画的全部第二偏移。",
+      "scope_and_credit": "Formal Conjectures 的 erdos_931 在第 38–43 行写成偏移对有限并标开放，声明正文为 sorry。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd856c5cb11473f702df23a0c224e98c6c4c7ecb3e1a5b1e6759b7d88680f7a0",
+  "repository": "lean4human/L4H-20261214-221533-11C7-FixedLengthConsecutiveProductsWithMatchingPrimeDivisors",
+  "reviewer_operation": "site-review-I_axy00uD1p8YrPyqIsmNbTqZccynlP9gHLWHtB5wrk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定公开索引 E931 首个 #content 主问为直接来源。两个长度的全称量词在集合之外。集合成员是存在非负第一偏移且两块有序不交叠、素因子集相同的第二偏移。若冻结命题成立，则每个合格长度对的可行第二偏移集合有限。若冻结命题不成立，则存在一个合格固定长度对有无限多个可行第二偏移。匹配偏移对的第二坐标像恰是该集合，且每个纤维均由 n₁+k₁≤n₂ 定界，所以书写为起点对有限也等价。冻结双语原稿、保存的管理投影与 Lean 都保留这些量词和边界。原刊式（10）是历史来源，其长度约束和量词写法另见范围核对。",
+  "source_digest": "2d821a3defe139afb11c84e262bebbd4c75a91f4b91cd6ebeaa8e838a8200bdf",
+  "target_id": "proposition"
+}
