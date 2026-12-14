@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-221533-11C7-FixedLengthConsecutiveProductsWithMatchingPrimeDivisors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d2682d193a68c1efc6cbb153d2ad7aef7f39153a904e2e884b0874967d1fc721",
+      "source": {
+        "revision": "d9804eec805cb6ddfce0b0b6e9dd64e828cf9bab",
+        "path": "README.md",
+        "sha256": "cec730a9be414153d1f914ca54f92e6d732ac2e149f1a2565a5aae945c33ca62",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős Problems, Problem 931, main statement at the content anchor. The opening fixes both lengths and the question counts possible second offsets.",
+        "prior_credit": "Paul Erdős posed the underlying prime-divisor finiteness conjecture in the 1976 proceedings. T. F. Bloom’s Erdős Problems index supplies the exact fixed, ordered length formulation. Erdős credits Tijdeman with an example. The index credits AlphaProof and team for an example relevant to the separate proposed bound on the second offset. Noah Lebowitz-Lockard gave an upper bound for counts up to a cutoff and posed a stronger fixed-length conjecture. The Formal Conjectures authors recorded the equivalent proposition about pairs of offsets."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$ and a positive integer $k$, write\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad\nS(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\nFix integers $k_1\\ge k_2\\ge 3$. Are there only finitely many nonnegative integers $n_2$ for which some nonnegative integer $n_1$ satisfies\n$$\nn_1+k_1\\le n_2\\quad\\text{and}\\quad S(n_1,k_1)=S(n_2,k_2)?\n$$",
+          "title": "Erdős Problem 931 on fixed-length consecutive products with the same prime divisors",
+          "value": "This formulation asks whether a pair of fixed lengths allows infinitely many locations of the later block with a matching set of prime divisors. It makes the finiteness question precise even when the earlier block may vary with the later one."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$ 和正整数 $k$，记\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad\nS(n,k)=\\{p:p\\text{ 为素数且 }p\\mid P(n,k)\\}.\n$$\n先固定整数 $k_1\\ge k_2\\ge 3$。使得存在非负整数 $n_1$ 满足\n$$\nn_1+k_1\\le n_2\\quad\\text{且}\\quad S(n_1,k_1)=S(n_2,k_2)\n$$\n的非负整数 $n_2$ 是否只有有限多个？",
+          "title": "埃尔德什第 931 题中素因子集相同的固定长度连续整数乘积",
+          "value": "此命题检验固定的两段长度是否允许后段出现在无穷多个位置，并各自找到素因子集相同的前段。前段可以随后段的位置变化。"
+        }
+      }
+    }
+  }
 }
